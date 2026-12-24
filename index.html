@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -489,6 +490,33 @@ body::after {
     stroke-width: 2;
 }
 
+/* MUSIC BUTTON - ADDED */
+#musicButton {
+    position: fixed;
+    top: 65px;
+    right: 20px;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #dff8ff;
+    border-radius: 50%;
+    background: rgba(130, 205, 245, .35);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 0 15px #a3e1fa;
+    backdrop-filter: blur(5px);
+}
+
+#musicButton.playing {
+    animation: musicGlow 1.5s infinite alternate;
+}
+
+@keyframes musicGlow {
+    from { box-shadow: 0 0 8px #a3e1fa; }
+    to { box-shadow: 0 0 22px #ffffff; }
+}
+
 /* MOBILE RESPONSIVE */
 @media screen and (max-width: 600px) {
     .scene {
@@ -555,6 +583,15 @@ body::after {
 </head>
 
 <body>
+
+<!-- MUSIC PLAYER - ADDED -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BUTTON - ADDED -->
+<button id="musicButton" aria-label="Play music">♫</button>
+
 <div class="scene">
 
 <div class="glow"></div>
@@ -943,6 +980,26 @@ for (let i = 0; i < 24; i++) {
 
     scene.appendChild(sparkle);
 }
+
+// MUSIC BUTTON - PLAY / PAUSE
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.textContent = "♫";
+            musicButton.classList.add("playing");
+        } catch (error) {
+            console.error("Music playback failed:", error);
+        }
+    } else {
+        music.pause();
+        musicButton.textContent = "♪";
+        musicButton.classList.remove("playing");
+    }
+});
 </script>
 
 </body>
